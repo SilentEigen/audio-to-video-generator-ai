@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="glass-background"></div>
+
+    <div class="container">
+        <header>
+            <h1>AI Video Studio</h1>
+            <p>Voice to Cinema</p>
+        </header>
+
+        <main>
+            <!-- Control Panel -->
+            <section class="glass-card control-panel">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="icon">📁</div>
+                    <h3>Drop Audio Here</h3>
+                    <p>or click to browse (MP3)</p>
+                    <input type="file" id="audioInput" accept=".mp3,audio/*" hidden>
+                    <div id="fileInfo" class="file-info hidden"></div>
+                </div>
+
+                <div class="settings">
+                    <label>Duration Limit</label>
+                    <select id="durationSelect">
+                        <option value="60">60 Seconds (Shorts)</option>
+                        <option value="30">30 Seconds</option>
+                        <option value="">Full Audio</option>
+                    </select>
+
+                    <label style="margin-top: 1rem;">Generation Mode</label>
+                    <select id="modeSelect">
+                        <option value="image">AI Images (Static)</option>
+                        <option value="video">AI Video (Veo 3.0)</option>
+                    </select>
+
+                    <label style="margin-top: 1rem;">Frame Size</label>
+                    <select id="orientationSelect">
+                        <option value="landscape">YouTube (16:9)</option>
+                        <option value="portrait">Instagram/TikTok (9:16)</option>
+                        <option value="square">Post (1:1)</option>
+                    </select>
+
+                    <div style="margin-top: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="subtitleCheck" checked>
+                        <label for="subtitleCheck" style="margin: 0; cursor: pointer;">Add Subtitles</label>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="glow-button" disabled>Generate Video</button>
+            </section>
+
+            <!-- Status & Output -->
+            <section class="glass-card output-panel">
+                <div class="status-indicator">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Ready</span>
+                </div>
+
+                <div class="terminal-log" id="terminalLog">
+                    <div class="log-entry">System ready. Waiting for input...</div>
+                </div>
+
+                <div class="video-container hidden" id="videoContainer">
+                    <video id="resultVideo" controls width="100%">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a id="downloadLink" href="#" class="download-btn" download>Download Video</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

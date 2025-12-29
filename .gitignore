@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Environment & Secrets
+.env
+.DS_Store
+
+# Media Artifacts (Do not commit output)
+*.mp4
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+
+# Project Specific Artifacts
+storyboard.json
+generated_images_v2/
+static/generated_video.mp4
+static/*.mp4
+output_video_v2TEMP_MPY_wvf_snd.mp4
+
+# Editor
+.vscode/
+.idea/

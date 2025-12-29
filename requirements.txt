@@ -1,0 +1,10 @@
+google-genai
+SpeechRecognition
+pydub
+moviepy
+python-dotenv
+opencv-python
+numpy
+openai-whisper
+Flask
+Pillow
